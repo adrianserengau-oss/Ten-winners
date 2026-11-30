@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ten Winners · Testnet Refunds</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script defer src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/">Ten Winners</a>
+      <h1>Testnet refunds</h1>
+      <p id="admin-status" role="status">Checking administrator access…</p>
+      <button id="admin-signin" hidden>Connect with Pi</button>
+    </header>
+    <section id="refund-dashboard" hidden aria-label="Refund management">
+      <dl class="summary">
+        <div><dt>Refundable</dt><dd id="refundable"></dd></div>
+        <div><dt>Refunded</dt><dd id="refunded"></dd></div>
+        <div><dt>Outstanding</dt><dd id="outstanding"></dd></div>
+      </dl>
+      <p id="manual-note" hidden>Some records need manual reconciliation with the original Testnet payments.</p>
+      <div class="actions">
+        <button id="refund-all">Refund All Outstanding Payments</button>
+        <button id="refund-retry">Retry Failed Refunds</button>
+        <button id="refund-export">Export Refund Report</button>
+      </div>
+      <div class="ledger" role="region" aria-label="Refund history" tabindex="0">
+        <table>
+          <caption>Refund history</caption>
+          <thead><tr><th scope="col">Draw</th><th scope="col">Test-Pi</th><th scope="col">Status</th><th scope="col">Transaction ID</th></tr></thead>
+          <tbody id="refund-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <dialog id="refund-confirmation" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Confirm Testnet refunds</h2>
+      <p id="confirm-summary"></p>
+      <form method="dialog" class="actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="confirm">Confirm refunds</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

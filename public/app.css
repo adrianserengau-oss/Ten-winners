@@ -327,3 +327,246 @@ h2 { font-size: clamp(1rem, 4vw, 2.18rem); letter-spacing: -.035em; }
 @media (prefers-reduced-motion: reduce) {
   .history-expanded, .history-chevron::after { transition: none; }
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.draw h2[data-countdown] { font-variant-numeric: tabular-nums; letter-spacing: .005em; }
+.btns button#freeTicket:not(:disabled) { background: linear-gradient(145deg, #fff7d7, #ffda7a); }
+.activity-reference { display: block; margin-top: 3px; color: var(--muted); }
+.activity-reference code { overflow-wrap: anywhere; }
+
+.hero.is-announcing { min-block-size: clamp(258px, 58vw, 405px); }
+.hero.is-announcing .draw, .hero.is-announcing .hero-caption { visibility: hidden; }
+.hero.is-cancelled { display: grid; padding: 0; }
+.hero.is-cancelled .draw, .hero.is-cancelled .hero-caption { display: none; }
+.draw-announcement {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  isolation: isolate;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 27%, #ad6da1, #672c83 44%, #310e50 90%);
+  text-align: center;
+  animation: announcement-enter .42s ease-out both;
+}
+.hero.is-cancelled .draw-announcement { position: relative; inset: auto; }
+.announcement-dismiss {
+  position: absolute;
+  z-index: 3;
+  inset: 7px 7px auto auto;
+  display: grid;
+  width: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #ffe29a;
+  border-radius: 50%;
+  background: #3b1354;
+  color: #fff0ca;
+  font-size: 26px;
+  line-height: 1;
+}
+.announcement-dismiss:focus-visible { outline-color: #fff6d6; }
+.draw-announcement > div { width: 100%; }
+.draw-celebration, .draw-cancellation { position: relative; }
+.draw-celebration {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 48%, #ffcf627a, transparent 55%);
+}
+.celebration-gift {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(60%, 370px);
+  max-height: 92%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(ellipse, #000 35%, transparent 76%);
+}
+.draw-announcement:is([data-stage="winners"], [data-stage="results"]) .celebration-gift { opacity: .22; }
+.celebration-effects { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.celebration-effects > div { display: none; position: absolute; inset: 0; }
+.draw-announcement[data-stage="burst"] .celebration-burst,
+.draw-announcement[data-stage="fireworks"] :is(.celebration-fireworks, .celebration-confetti),
+.draw-announcement[data-stage="stars"] .celebration-stars { display: block; }
+.celebration-burst {
+  background: radial-gradient(ellipse, #fff2b4ad 3%, #ffcc6388 25%, transparent 65%);
+  animation: celebration-burst 4.5s ease-out both;
+}
+.celebration-fireworks i {
+  position: absolute;
+  top: 34%;
+  left: 26%;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff9ce;
+  box-shadow: 0 -29px #fff5b5, 11px -19px #ffd663, 24px -23px #fff2b0, 30px -2px #ffed91,
+    21px 11px #ffcc5d, 24px 26px #fff7bb, 9px 29px #ffc74d, -5px 27px #fff7bb,
+    -18px 22px #ffdd71, -28px 7px #fff09f, -23px -9px #ffc158, -29px -22px #fff5b5,
+    -13px -26px #ffdc79, 1px -14px #fff7cb, 12px 4px #ffcb61, -9px 6px #fff4a9;
+  animation: celebration-firework 2.6s cubic-bezier(.16, .7, .55, 1) infinite both;
+}
+.celebration-fireworks i:nth-child(2) { top: 32%; left: 76%; animation-delay: .62s; }
+.celebration-fireworks i:nth-child(3) { top: 62%; left: 66%; animation-delay: 1.3s; }
+.celebration-confetti i, .celebration-stars i {
+  position: absolute;
+  left: calc(4% + var(--particle) * 8%);
+  --particle: 0;
+}
+.celebration-confetti i:nth-child(2), .celebration-stars i:nth-child(2) { --particle: 1; }
+.celebration-confetti i:nth-child(3), .celebration-stars i:nth-child(3) { --particle: 2; }
+.celebration-confetti i:nth-child(4), .celebration-stars i:nth-child(4) { --particle: 3; }
+.celebration-confetti i:nth-child(5), .celebration-stars i:nth-child(5) { --particle: 4; }
+.celebration-confetti i:nth-child(6), .celebration-stars i:nth-child(6) { --particle: 5; }
+.celebration-confetti i:nth-child(7), .celebration-stars i:nth-child(7) { --particle: 6; }
+.celebration-confetti i:nth-child(8), .celebration-stars i:nth-child(8) { --particle: 7; }
+.celebration-confetti i:nth-child(9), .celebration-stars i:nth-child(9) { --particle: 8; }
+.celebration-confetti i:nth-child(10), .celebration-stars i:nth-child(10) { --particle: 9; }
+.celebration-confetti i:nth-child(11) { --particle: 10; }
+.celebration-confetti i:nth-child(12) { --particle: 11; }
+.celebration-confetti i {
+  top: 0;
+  width: clamp(4px, 1.1vw, 9px);
+  height: clamp(8px, 2vw, 16px);
+  border-radius: 1px;
+  background: linear-gradient(135deg, #fffad2 10%, #f8d071 45%, #b87521 70%, #ffdc88 90%);
+  animation: celebration-confetti 4s calc(var(--particle) * -.21s) linear infinite;
+}
+.celebration-confetti i:nth-child(3n) { background: linear-gradient(135deg, #fff1ff, #df91fb 45%, #a763cb 70%, #f9dbff); }
+.celebration-stars i {
+  top: 20%;
+  width: clamp(11px, 4.5vw, 40px);
+  aspect-ratio: 1;
+  background: linear-gradient(#fffcd8, #ffd16d 66%, #d98d27);
+  clip-path: polygon(50% 0%, 63% 36%, 100% 39%, 71% 62%, 82% 100%, 50% 76%, 18% 100%, 29% 62%, 0 39%, 37% 36%);
+  animation: celebration-star 2.8s calc(var(--particle) * -.21s) ease-in-out infinite;
+}
+.celebration-stars i:nth-child(3n + 2) { top: 63%; }
+.celebration-stars i:nth-child(3n) { top: 44%; }
+.celebration-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  padding: 16px;
+  border-radius: clamp(16px, 3vw, 29px);
+  background: linear-gradient(110deg, #2f0d44c9, #3b1355ee, #2f0d44c9);
+  animation: announcement-enter .6s ease-out both;
+}
+.celebration-copy > p {
+  margin-bottom: .25em;
+  color: #fff4da;
+  font-weight: 800;
+  letter-spacing: .035em;
+  font-size: clamp(.95rem, 3.6vw, 2rem);
+}
+.announcement-title {
+  color: #ffdc82;
+  font-weight: 800;
+  text-shadow: 0 .07em .12em #300c4b, 0 .02em .04em #300c4b;
+  -webkit-text-stroke: 1px #4a1a60;
+  paint-order: stroke fill;
+  font-size: clamp(2rem, 7vw, 4.3rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.draw-results-link {
+  display: inline-grid;
+  min-height: 44px;
+  place-items: center;
+  margin-top: 14px;
+  padding: .45em 1.35em;
+  border: 1px solid #ffe69f;
+  border-radius: 999px;
+  background: linear-gradient(#ffedaa, #ecb446);
+  box-shadow: 0 3px 14px #4617569c;
+  color: #421953;
+  font-weight: 800;
+  text-decoration: none;
+}
+.draw-announcement[data-stage="cancelled"]::before, .draw-announcement[data-stage="cancelled"]::after {
+  position: absolute;
+  bottom: 0;
+  width: 29%;
+  height: 30%;
+  z-index: -1;
+  content: "";
+  background: center bottom / contain no-repeat;
+  mask-image: linear-gradient(165deg, transparent 8%, black 42%, black 77%, transparent);
+}
+.draw-announcement[data-stage="cancelled"]::before { left: 0; background-image: url("/ribbon-left.png"); }
+.draw-announcement[data-stage="cancelled"]::after { right: 0; background-image: url("/ribbon-right.png"); }
+.draw-cancellation {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(4px, 1vw, 10px);
+  padding: clamp(32px, 5vw, 50px) clamp(12px, 2vw, 19px) clamp(12px, 2vw, 19px);
+}
+.draw-cancellation .announcement-title {
+  font-size: clamp(1.45rem, 5vw, 3.3rem);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.refund-symbol {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 9.3vw, 69px);
+  aspect-ratio: 1;
+  border: 1px solid #ffdc84;
+  border-radius: 50%;
+  background: #54216c;
+  box-shadow: 0 0 1.3rem #f9ca6f45;
+  animation: refund-symbol 3.6s ease-in-out infinite;
+}
+.refund-symbol svg { width: 60%; fill: none; stroke: #ffe299; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.cancellation-reason, .cancellation-footer, .full-refund p { font-size: clamp(.78rem, 2.3vw, 1.17rem); }
+.full-refund {
+  width: min(100%, 33rem);
+  padding: clamp(6px, 1.4vw, 12px);
+  border: 1px solid #f9d67d;
+  border-radius: clamp(12px, 3vw, 24px);
+  background: #351047;
+  color: #fff0cf;
+}
+.full-refund strong { color: #ffe29a; font-size: clamp(1.22rem, 4.2vw, 2.65rem); text-transform: uppercase; }
+.cancellation-footer { margin-top: .25em; }
+.cancellation-date { color: #ead1f5; font-size: clamp(.73rem, 2vw, .95rem); }
+
+@keyframes announcement-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes celebration-burst {
+  0% { opacity: .25; transform: scale(.18); }
+  33% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.43); }
+}
+@keyframes celebration-firework {
+  0% { opacity: 0; transform: scale(.08); }
+  26% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+@keyframes celebration-confetti {
+  0% { opacity: 0; transform: translateY(-12px) rotate(0deg); }
+  20% { opacity: 1; }
+  100% { opacity: .1; transform: translate(38px, 415px) rotate(610deg); }
+}
+@keyframes celebration-star {
+  0%, 100% { opacity: .24; transform: translateY(12px) rotate(-15deg) scale(.65); }
+  49% { opacity: 1; transform: translateY(-8px) rotate(15deg) scale(1); }
+}
+@keyframes refund-symbol { 50% { transform: rotate(-10deg) scale(1.045); } }
+@media (max-width: 480px), (update: slow) {
+  .celebration-confetti i:nth-child(3n), .celebration-fireworks i:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-announcement, .draw-announcement *, .draw-announcement *::before, .draw-announcement *::after { animation: none !important; }
+  .celebration-fireworks, .celebration-confetti { visibility: hidden; }
+}

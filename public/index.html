@@ -10,13 +10,13 @@
 <link rel="icon" href="/gift.png" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap">
-<link rel="stylesheet" href="/app.css?v=history-chevron">
+<link rel="stylesheet" href="/app.css?v=draw-announcement-accessibility">
 </head>
 <body>
 <main>
 <header class="brand">
   <img src="/gift.png" alt="" width="82" height="90">
-  <div><h1>Ten Winners</h1><p>Weekly Pi Lottery</p></div>
+  <div><h1>Ten Winners</h1><p id="lotteryCadence">Weekly Pi Lottery</p></div>
   <div class="header-actions">
     <details class="notifications" id="notifications">
       <summary class="profile-link" aria-label="Notifications">
@@ -37,11 +37,11 @@
 </header>
 <div class="banner" id="bn" hidden></div>
 
-<section class="hero" aria-label="Weekly draw">
+<section class="hero" id="prizeHero" aria-label="Weekly draw">
   <img class="hero-gift" src="/draw-gift.png" alt="">
   <div class="draw">
-    <p class="draw-label"><span class="calendar-icon" aria-hidden="true"></span>Next Weekly Draw</p>
-    <h2>Sunday 20:00 UTC</h2>
+    <p class="draw-label"><span class="calendar-icon" aria-hidden="true"></span><span id="drawCadence">Next Weekly Draw</span></p>
+    <h2 id="drawTime" tabindex="-1">Sunday 20:00 UTC</h2>
     <p class="date" id="nd">Loading next draw…</p>
     <div class="prize">
       <span>Eligible Prize Pool</span>
@@ -53,11 +53,40 @@
     <span>Share the prize pool equally</span>
     <small id="poolDetails"></small>
   </div>
+  <div class="draw-announcement" id="drawAnnouncement" hidden>
+    <button class="announcement-dismiss" type="button" id="dismissDrawAnnouncement" aria-label="Close draw announcement"><span aria-hidden="true">×</span></button>
+    <div class="draw-celebration" id="drawCelebration" hidden>
+      <div class="celebration-effects" aria-hidden="true">
+        <div class="celebration-burst"></div>
+        <div class="celebration-fireworks"><i></i><i></i><i></i></div>
+        <div class="celebration-confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="celebration-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <img class="celebration-gift" src="/draw-gift.png" alt="">
+      <div class="celebration-copy" id="celebrationWinners" hidden>
+        <p>Congratulations</p>
+        <h2 class="announcement-title">10 Winners</h2>
+      </div>
+      <div class="celebration-copy" id="celebrationResults" hidden>
+        <h2 class="announcement-title">Draw Complete</h2>
+        <a class="draw-results-link" id="viewDrawResults" href="#previousDraw">View Results</a>
+      </div>
+    </div>
+    <div class="draw-cancellation" id="drawCancellation" hidden>
+      <span class="refund-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M25 11a11 11 0 1 0 1 9M25 4v7h-7"/></svg></span>
+      <h2 class="announcement-title">Draw Cancelled</h2>
+      <p class="cancellation-reason">Insufficient eligible participation</p>
+      <div class="full-refund"><strong>100% Refund</strong><p>All eligible ticket payments will be returned</p></div>
+      <p class="cancellation-footer">No action required from participants</p>
+      <p class="cancellation-date" id="cancellationDate"></p>
+    </div>
+  </div>
+  <p class="visually-hidden" id="drawOutcomeStatus" role="status"></p>
 </section>
 
-<section class="card">
+<section class="card" id="previousDraw">
   <div class="row">
-    <h2><img class="heading-icon" src="/trophy.png" alt=""> Previous Winners</h2>
+    <h2 id="previousDrawHeading" tabindex="-1"><img class="heading-icon" src="/trophy.png" alt=""> Previous Winners</h2>
     <a class="history-link" href="#history">View History ›</a>
   </div>
   <ol class="slots" id="slots" aria-label="Previous draw winner slots"></ol>
@@ -77,12 +106,12 @@
     <div><dt>Your tickets</dt><dd id="mine">—</dd></div>
     <div><dt>Your chance</dt><dd id="odds">—</dd></div>
   </dl>
-  <h3 class="ticket-heading">Buy More Tickets</h3>
+  <h3 class="ticket-heading">Get Your Tickets</h3>
   <div class="btns">
+    <button type="button" id="freeTicket" disabled><strong>Free Ticket</strong><span id="freeTicketDetail">1 ticket per draw</span></button>
     <button data-buy="1" disabled><strong>Buy 1</strong><span>1 Ticket · <b class="ticket-price">1 π</b></span></button>
     <button data-buy="5" disabled><strong>Buy 5</strong><span>5 Tickets · <b class="ticket-price">5 π</b></span></button>
     <button data-buy="10" disabled><strong>Buy 10</strong><span>10 Tickets · <b class="ticket-price">10 π</b></span></button>
-    <button data-buy="25" disabled><strong>Buy 25</strong><span>25 Tickets · <b class="ticket-price">25 π</b></span></button>
     <button data-buy="50" disabled><strong>Buy 50</strong><span>50 Tickets · <b class="ticket-price">50 π</b></span></button>
     <button data-buy="100" disabled><strong>Buy 100</strong><span>100 Tickets · <b class="ticket-price">100 π</b></span></button>
   </div>
@@ -95,13 +124,13 @@
   <img class="split-coins" src="/split-coins.png" alt="">
   <div>
     <h2>The 90/10 Split</h2>
-    <p>90% of ticket proceeds form the eligible prize pool, shared equally by 10 winners. The other 10% supports running and improving Ten Winners.</p>
+    <p>In a successful draw, 90% of paid ticket proceeds form the eligible prize pool, shared equally by 10 winners. The other 10% supports running Ten Winners.</p>
   </div>
 </section>
 
 <section class="card">
   <h2>How the draw works</h2>
-  <p class="small">10 tickets are drawn at random. Your chance is the probability that at least one of your tickets is drawn. If fewer than 10 tickets are sold, the draw is cancelled and refunds are queued.</p>
+  <p class="small">10 tickets are drawn at random. Free tickets have the same chance of winning and add nothing to the prize pool. If fewer than 10 tickets are paid for, the draw is cancelled and eligible payments qualify for a full refund.</p>
   <p class="small">A secret seed is locked in before ticket sales. Its fingerprint appears below, and the seed is revealed after the draw so anyone can check the result.</p>
   <p class="small">Round fingerprint <code id="commit">—</code></p>
 </section>
@@ -142,7 +171,7 @@
       <div class="history-expanded" id="accountActivityExpanded" aria-hidden="true"><div><ul class="activity-list" id="accountActivityOlder"></ul></div></div>
     </section>
     <section class="account-history" data-history="accountTickets">
-      <h3 class="history-heading"><span class="history-title">Tickets purchased</span><button type="button" class="history-chevron" id="accountTicketsToggle" aria-label="More tickets purchased" aria-controls="accountTicketsExpanded" aria-expanded="false" hidden></button></h3><p class="small" id="ticketSummary"></p><ul id="accountTickets" class="activity-list"></ul>
+      <h3 class="history-heading"><span class="history-title">Draw tickets</span><button type="button" class="history-chevron" id="accountTicketsToggle" aria-label="More draw tickets" aria-controls="accountTicketsExpanded" aria-expanded="false" hidden></button></h3><p class="small" id="ticketSummary"></p><ul id="accountTickets" class="activity-list"></ul>
       <div class="history-expanded" id="accountTicketsExpanded" aria-hidden="true"><div><ul class="activity-list" id="accountTicketsOlder"></ul></div></div>
       <details class="itemized-history"><summary>Itemized payments</summary>
         <div data-history="accountTransactions"><div class="history-heading"><button type="button" class="history-chevron" id="accountTransactionsToggle" aria-label="More itemized payments" aria-controls="accountTransactionsExpanded" aria-expanded="false" hidden></button></div><ul id="accountTransactions" class="activity-list"></ul><div class="history-expanded" id="accountTransactionsExpanded" aria-hidden="true"><div><ul class="activity-list" id="accountTransactionsOlder"></ul></div></div></div>
@@ -158,6 +187,6 @@
     </section>
   </div>
 </dialog>
-<script src="/app.js?v=history-chevron"></script>
+<script src="/app.js?v=draw-announcement-accessibility"></script>
 </body>
 </html>

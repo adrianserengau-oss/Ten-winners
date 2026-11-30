@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Weekly community draw: 10 winners share the prize pool. Built for the Pi Browser, deployable on Vercel.",
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  },
   "engines": {
     "node": "24.x"
   }
